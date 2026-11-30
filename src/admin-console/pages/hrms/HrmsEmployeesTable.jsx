@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { Button, DataTable } from '@openedx/paragon';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import { UserIdentity } from '@edly-io/frontend-component-fbr';
+import { UserIdentity, withSortableHeaders } from '@edly-io/frontend-component-fbr';
 import messages from './messages';
 
 const ROWS_PER_PAGE = 25;
@@ -127,6 +127,8 @@ const HrmsEmployeesTable = ({
     },
   ], [intl, onAssign]);
 
+  const sortableColumns = useMemo(() => withSortableHeaders(columns), [columns]);
+
   return (
     <div className="hrms-table">
       <DataTable
@@ -135,7 +137,7 @@ const HrmsEmployeesTable = ({
         initialState={{ pageSize: ROWS_PER_PAGE, pageIndex: 0 }}
         data={employees}
         itemCount={employees.length}
-        columns={columns}
+        columns={sortableColumns}
       >
         <DataTable.Table />
         <DataTable.EmptyTable content={emptyMessage} />

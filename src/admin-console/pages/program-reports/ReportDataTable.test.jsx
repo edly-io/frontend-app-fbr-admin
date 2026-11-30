@@ -9,7 +9,10 @@ import { exportProgramPeople, mapProgramRow } from './data/api';
 import { downloadBlob } from '../../utils/download';
 
 // Ships as untranspiled ESM, which Jest can't parse out of `node_modules`.
-jest.mock('@edly-io/frontend-component-fbr', () => ({ UserIdentity: () => null }));
+jest.mock('@edly-io/frontend-component-fbr', () => ({
+  ...jest.requireActual('@edly-io/frontend-component-fbr'),
+  UserIdentity: () => null,
+}));
 
 jest.mock('./data/apiHooks', () => ({
   useProgramPeople: () => ({ data: undefined, isFetching: false }),

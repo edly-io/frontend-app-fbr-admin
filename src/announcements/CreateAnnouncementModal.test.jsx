@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  render, screen, fireEvent, waitFor,
+  render, screen, fireEvent, waitFor, within,
 } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { IntlProvider } from 'react-intl';
@@ -129,5 +129,34 @@ describe('<CreateAnnouncementModal /> active banner limit', () => {
     await flushLocaleLoad();
 
     expect(screen.queryByText(messages.bannerLimitReached.defaultMessage)).not.toBeInTheDocument();
+  });
+});
+
+describe('<CreateAnnouncementModal /> accessibility', () => {
+  beforeEach(() => {
+    previewRecipients.mockResolvedValue({ data: { count: 3 } });
+  });
+
+  afterEach(() => jest.clearAllMocks());
+
+  it('explains the required marker and marks Subject as required', async () => {
+    renderModal();
+    await flushLocaleLoad();
+    expect(screen.getByText('Fields marked with * are required.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Subject' })).toHaveAttribute('aria-required', 'true');
+  });
+
+  it('groups each set of choice buttons under its label and exposes the selection', async () => {
+    renderModal();
+    await flushLocaleLoad();
+    const channels = screen.getByRole('group', { name: 'Delivery Channels' });
+    const banner = within(channels).getByRole('button', { name: /Banner/ });
+    expect(banner).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(banner);
+    expect(banner).toHaveAttribute('aria-pressed', 'true');
+
+    const audience = screen.getByRole('group', { name: 'Audience' });
+    expect(within(audience).getAllByRole('button').some(b => b.getAttribute('aria-pressed') === 'true')).toBe(true);
+    expect(screen.getByRole('group', { name: 'Send to' })).toBeInTheDocument();
   });
 });

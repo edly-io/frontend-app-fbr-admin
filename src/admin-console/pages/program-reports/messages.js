@@ -1,6 +1,11 @@
 import { defineMessages } from '@edx/frontend-platform/i18n';
 
 const messages = defineMessages({
+  overviewDescriptionHeading: {
+    id: 'fbrAdmin.programReports.overview.description',
+    defaultMessage: 'Description',
+    description: 'Heading above the full program description in the expanded program row.',
+  },
   breadcrumbLeaf: {
     id: 'fbrAdmin.reports.breadcrumb',
     defaultMessage: 'Program',

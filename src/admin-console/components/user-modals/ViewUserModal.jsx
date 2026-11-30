@@ -229,7 +229,7 @@ const ViewUserModal = ({
         </div>
 
         {showProfileTabs && (
-          <div className="view-user-modal__tabs">
+          <div className="view-user-modal__tabs" role="group" aria-label={intl.formatMessage(messages.viewUserProfileTabsLabel)}>
             {availableProfileTabs.map(tab => {
               const isActive = activeProfileTab === tab.id;
               return (
@@ -237,6 +237,7 @@ const ViewUserModal = ({
                   key={tab.id}
                   variant="tertiary"
                   onClick={() => setActiveProfileTab(tab.id)}
+                  aria-pressed={isActive}
                   className={`view-user-modal__tab ${isActive ? 'view-user-modal__tab--active' : ''}`}
                 >
                   {tab.label}

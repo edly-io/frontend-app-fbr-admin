@@ -3,10 +3,12 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import {
-  DataTable, IconButton, IconButtonWithTooltip, OverlayTrigger, Pagination, Tooltip,
+  DataTable, IconButton, Pagination, Tooltip,
 } from '@openedx/paragon';
 import { InfoOutline, Visibility } from '@openedx/paragon/icons';
-import { UserIdentity } from '@edly-io/frontend-component-fbr';
+import {
+  DismissibleIconButtonWithTooltip, DismissibleOverlay, UserIdentity, withSortableHeaders,
+} from '@edly-io/frontend-component-fbr';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import SessionDetailsSheet from './SessionDetailsSheet';
 import {
@@ -18,7 +20,7 @@ import messages from './messages';
 const ColumnHeaderWithTooltip = ({ label, tooltipText, tooltipAlt }) => (
   <span className="report-column-header d-inline-flex align-items-center gap-1">
     {label}
-    <IconButtonWithTooltip
+    <DismissibleIconButtonWithTooltip
       src={InfoOutline}
       size="inline"
       alt={tooltipAlt}
@@ -121,7 +123,7 @@ const HoursBreakdownCell = ({ row }) => {
     .join(' · ');
 
   return (
-    <OverlayTrigger
+    <DismissibleOverlay
       trigger={['hover', 'focus']}
       placement="top"
       overlay={(
@@ -147,7 +149,7 @@ const HoursBreakdownCell = ({ row }) => {
           ))}
         </div>
       </div>
-    </OverlayTrigger>
+    </DismissibleOverlay>
   );
 };
 
@@ -256,6 +258,8 @@ const ReportDataTable = ({
     };
   }), [intl, openSheet]);
 
+  const sortableColumns = useMemo(() => withSortableHeaders(columns), [columns]);
+
   return (
     <div className="report-data-table">
       <HoursBreakdownLegend segments={legendSegments} />
@@ -264,7 +268,7 @@ const ReportDataTable = ({
         isSortable
         isLoading={isLoading}
         data={rows}
-        columns={columns}
+        columns={sortableColumns}
       >
         <DataTable.Table />
         <DataTable.EmptyTable content={intl.formatMessage(messages.emptyState)} />

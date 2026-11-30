@@ -3,7 +3,7 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import {
-  Button, DataTable, Form, Icon, IconButton, OverlayTrigger, Tooltip,
+  Button, DataTable, Form, Icon, IconButton, Tooltip,
 } from '@openedx/paragon';
 import { Edit as EditIcon, Visibility } from '@openedx/paragon/icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -11,7 +11,7 @@ import {
   faPlus, faChevronDown, faChevronUp,
 } from '@fortawesome/free-solid-svg-icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import { UserIdentity } from '@edly-io/frontend-component-fbr';
+import { DismissibleOverlay, UserIdentity } from '@edly-io/frontend-component-fbr';
 import { listAnnouncements, getAnnouncementRecipients } from './api';
 import CreateAnnouncementModal from './CreateAnnouncementModal';
 import ViewAnnouncementModal from './ViewAnnouncementModal';
@@ -243,7 +243,7 @@ const ActionsCell = ({ row, column }) => {
   const { onView, onEditExpiry } = column.actions;
   return (
     <div className="ann-action-group d-flex align-items-center justify-content-center">
-      <OverlayTrigger
+      <DismissibleOverlay
         placement="top"
         overlay={<Tooltip id={`tooltip-view-${item.id}`}>View details</Tooltip>}
       >
@@ -254,10 +254,10 @@ const ActionsCell = ({ row, column }) => {
           alt={`View details for ${item.subject}`}
           onClick={() => onView(item)}
         />
-      </OverlayTrigger>
+      </DismissibleOverlay>
       {item.send_banner && item.status === 'sent' && (
         item.banner_status === 'expired' ? (
-          <OverlayTrigger
+          <DismissibleOverlay
             placement="top"
             overlay={<Tooltip id={`tooltip-expired-${item.id}`}>Banner has expired and cannot be modified</Tooltip>}
           >
@@ -272,9 +272,9 @@ const ActionsCell = ({ row, column }) => {
                 disabled
               />
             </span>
-          </OverlayTrigger>
+          </DismissibleOverlay>
         ) : (
-          <OverlayTrigger
+          <DismissibleOverlay
             placement="top"
             overlay={<Tooltip id={`tooltip-edit-${item.id}`}>Edit banner expiry</Tooltip>}
           >
@@ -285,7 +285,7 @@ const ActionsCell = ({ row, column }) => {
               alt={`Edit banner expiry for ${item.subject}`}
               onClick={() => onEditExpiry(item)}
             />
-          </OverlayTrigger>
+          </DismissibleOverlay>
         )
       )}
     </div>

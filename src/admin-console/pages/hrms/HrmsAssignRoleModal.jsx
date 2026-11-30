@@ -187,10 +187,11 @@ const HrmsAssignRoleModal = ({ employee, onClose, onSuccess }) => {
         )}
 
         <Form>
+          <p className="small text-muted mb-3">Fields marked with * are required.</p>
           <Form.Group controlId={roleSectionId} className="hrms-assign-modal__field-group">
             <Form.Label className="hrms-assign-modal__section-label">
               {intl.formatMessage(messages.roleLabel)}
-              <span className="hrms-assign-modal__required">*</span>
+              <span className="hrms-assign-modal__required" aria-hidden="true">*</span>
             </Form.Label>
             <div
               id={roleSectionId}
@@ -229,7 +230,7 @@ const HrmsAssignRoleModal = ({ employee, onClose, onSuccess }) => {
             <Form.Group controlId={traineeTypeSectionId} className="hrms-assign-modal__field-group">
               <Form.Label className="hrms-assign-modal__section-label">
                 {intl.formatMessage(messages.traineeTypeLabel)}
-                <span className="hrms-assign-modal__required">*</span>
+                <span className="hrms-assign-modal__required" aria-hidden="true">*</span>
               </Form.Label>
               <div
                 id={traineeTypeSectionId}

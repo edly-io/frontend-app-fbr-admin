@@ -70,7 +70,7 @@ const FieldRow = ({
 
         if (field.type === 'select' && field.id === 'city') {
           input = (
-            <Form.Control id={field.id} as="select" value={values[field.id] || ''} onChange={e => onChange(field.id, e.target.value)} isInvalid={!!err}>
+            <Form.Control id={field.id} as="select" value={values[field.id] || ''} onChange={e => onChange(field.id, e.target.value)} isInvalid={!!err} aria-required={field.required || undefined}>
               <option value="">{placeholder}</option>
               {cities.map(city => <option key={city.id} value={city.id}>{city.name}</option>)}
             </Form.Control>
@@ -78,7 +78,7 @@ const FieldRow = ({
         } else if (field.type === 'select' && field.id === 'batch') {
           input = (
             <div className="add-user-modal__batch-input">
-              <Form.Control id={field.id} as="select" value={values[field.id] || ''} onChange={e => onChange(field.id, e.target.value)} isInvalid={!!err}>
+              <Form.Control id={field.id} as="select" value={values[field.id] || ''} onChange={e => onChange(field.id, e.target.value)} isInvalid={!!err} aria-required={field.required || undefined}>
                 <option value="">{placeholder}</option>
                 {batches.map(batch => <option key={batch.id} value={batch.id}>{batch.name}</option>)}
               </Form.Control>
@@ -104,6 +104,7 @@ const FieldRow = ({
               placeholder={placeholder}
               rows={3}
               isInvalid={!!err}
+              aria-required={field.required || undefined}
               className="add-user-modal__textarea"
             />
           );
@@ -120,6 +121,7 @@ const FieldRow = ({
               inputMode={isCnicField || isMobileField ? 'numeric' : undefined}
               maxLength={getFieldInputMaxLength(field)}
               isInvalid={!!err}
+              aria-required={field.required || undefined}
             />
           );
         }
@@ -132,7 +134,7 @@ const FieldRow = ({
           >
             <Form.Label className="x-small font-weight-bold text-uppercase add-user-modal__field-label">
               {label}
-              {field.required && <span className="add-user-modal__required-mark">*</span>}
+              {field.required && <span className="add-user-modal__required-mark" aria-hidden="true">*</span>}
             </Form.Label>
             {input}
             {field.helperMessage && <Form.Text muted>{intl.formatMessage(field.helperMessage)}</Form.Text>}
@@ -458,9 +460,12 @@ const AddUserModal = ({ onClose, assignmentUser }) => {
       </ModalDialog.Header>
 
       <ModalDialog.Body ref={contentRef}>
+        <p className="add-user-modal__required-note small mb-3">{intl.formatMessage(messages.requiredFieldsNote)}</p>
         <div className="add-user-modal__section">
           <p id="add-user-role-label" className="add-user-modal__section-label">
-            {intl.formatMessage(messages.roleSectionLabel)} <span className="add-user-modal__required-mark">*</span>
+            {intl.formatMessage(messages.roleSectionLabel)}
+            <span className="add-user-modal__required-mark" aria-hidden="true"> *</span>
+            <span className="sr-only"> ({intl.formatMessage(messages.requiredFieldsSr)})</span>
           </p>
           <div className="add-user-modal__role-grid" role="group" aria-labelledby="add-user-role-label">
             {visibleRoles.map((role) => {
@@ -490,7 +495,9 @@ const AddUserModal = ({ onClose, assignmentUser }) => {
         {selectedRole === 'trainee' && (
         <div className="add-user-modal__section">
           <p id="add-user-trainee-type-label" className="add-user-modal__section-label">
-            {intl.formatMessage(messages.traineeTypeSectionLabel)} <span className="add-user-modal__required-mark">*</span>
+            {intl.formatMessage(messages.traineeTypeSectionLabel)}
+            <span className="add-user-modal__required-mark" aria-hidden="true"> *</span>
+            <span className="sr-only"> ({intl.formatMessage(messages.requiredFieldsSr)})</span>
           </p>
           <div className="add-user-modal__trainee-grid" role="group" aria-labelledby="add-user-trainee-type-label">
             {TRAINEE_TYPES.map((type) => {

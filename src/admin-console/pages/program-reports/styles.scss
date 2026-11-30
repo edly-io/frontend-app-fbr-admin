@@ -37,14 +37,13 @@
   // and the text clamped to two compact lines - the row height stays fixed
   // whatever the description, and the full text lives in the Tooltip.
   // `-webkit-line-clamp` puts the ellipsis at the end of the second line;
-  // `max-height` keeps the two-line box intact in the rare engine that
-  // doesn't support the clamp, so a long description can never grow the row.
+  // No fixed height: with larger text spacing the clamp still ends on a whole
+  // line. The full description is in the tooltip and the expanded row.
   .report-description-cell {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     max-width: 240px;
-    max-height: 2.25rem;
     font-size: 0.9rem;
     line-height: 1.125rem;
     color: var(--pgn-color-text-light);

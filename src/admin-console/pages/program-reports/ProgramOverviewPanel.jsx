@@ -13,7 +13,7 @@ import messages from './messages';
  * A left accent ties it back to the program row it belongs to. Trainees get
  * a view action opening `TraineeProgressSheet`.
  */
-const ProgramOverviewPanel = ({ programKey, onViewTrainee }) => {
+const ProgramOverviewPanel = ({ programKey, description, onViewTrainee }) => {
   const intl = useIntl();
   const { data, isLoading, isError } = useProgramOverview(programKey);
 
@@ -37,6 +37,14 @@ const ProgramOverviewPanel = ({ programKey, onViewTrainee }) => {
 
   return (
     <div className="program-overview-panel py-2 px-3">
+      {description?.trim() && (
+        <div className="program-overview-panel__section mb-2">
+          <p className="small fw-bold text-uppercase text-muted mb-1">
+            {intl.formatMessage(messages.overviewDescriptionHeading)}
+          </p>
+          <p className="program-overview-panel__description small mb-0">{description.trim()}</p>
+        </div>
+      )}
       <div className="program-overview-panel__section">
         <p className="small fw-bold text-uppercase text-muted mb-1">
           {intl.formatMessage(messages.overviewTraineesHeading, { count: trainees.length })}
@@ -74,8 +82,13 @@ const ProgramOverviewPanel = ({ programKey, onViewTrainee }) => {
 };
 
 ProgramOverviewPanel.propTypes = {
+  description: PropTypes.string,
   programKey: PropTypes.string.isRequired,
   onViewTrainee: PropTypes.func.isRequired,
+};
+
+ProgramOverviewPanel.defaultProps = {
+  description: '',
 };
 
 export default ProgramOverviewPanel;
