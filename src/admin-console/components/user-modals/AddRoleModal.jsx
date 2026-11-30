@@ -231,6 +231,7 @@ const AddRoleModal = ({
       </ModalDialog.Header>
 
       <ModalDialog.Body>
+        <p className="small text-muted mb-3">{intl.formatMessage(messages.requiredFieldsNote)}</p>
         {apiErrors.map(message => (
           <Alert key={message} variant="danger">{message}</Alert>
         ))}

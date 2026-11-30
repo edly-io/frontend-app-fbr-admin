@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Card, IconButtonWithTooltip } from '@openedx/paragon';
+import { Card } from '@openedx/paragon';
+import { DismissibleIconButtonWithTooltip } from '@edly-io/frontend-component-fbr';
 import { InfoOutline } from '@openedx/paragon/icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import MeterBar from './MeterBar';
@@ -93,7 +94,7 @@ const SessionsOverview = ({ sessions, isLoading, isError }) => {
                     {intl.formatMessage(messages.sessionsTrendCaption, {
                       weeks: hoursPerWeek.length,
                     })}
-                    <IconButtonWithTooltip
+                    <DismissibleIconButtonWithTooltip
                       src={InfoOutline}
                       size="inline"
                       alt={intl.formatMessage(messages.sessionsTrendInfoAlt)}

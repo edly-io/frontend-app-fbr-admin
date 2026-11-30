@@ -8,7 +8,7 @@ import {
 import {
   Difference, History, InfoOutline, Search,
 } from '@openedx/paragon/icons';
-import { UserIdentity } from '@edly-io/frontend-component-fbr';
+import { UserIdentity, withSortableHeaders } from '@edly-io/frontend-component-fbr';
 import { formatDateTime } from '../admin-console/utils/date';
 import DatepickerControl from './date-picker-control/DatepickerControl';
 import { useAuditLogs, useRecordHistory } from './auditLogApiHooks';
@@ -140,13 +140,21 @@ const RECORD_TYPE_LABELS = {
 };
 
 // Sends focus back to the control that opened a modal, however it was closed (including Escape).
+// The table re-renders its rows when the modal closes, so the original button may be gone;
+// find the same control again by its accessible name.
+const findReplacement = (trigger) => {
+  const label = trigger.getAttribute('aria-label');
+  if (!label) { return null; }
+  return [...document.querySelectorAll(`${trigger.tagName}[aria-label]`)]
+    .find(el => el.getAttribute('aria-label') === label) || null;
+};
+
 const useReturnFocus = () => {
   const [trigger] = useState(() => document.activeElement);
   useEffect(() => () => {
     setTimeout(() => {
-      if (trigger?.isConnected) {
-        trigger.focus();
-      }
+      if (!trigger || trigger === document.body) { return; }
+      (trigger.isConnected ? trigger : findReplacement(trigger))?.focus();
     });
   }, [trigger]);
 };
@@ -602,6 +610,8 @@ const AuditLogTable = ({
     },
   ];
 
+  const sortableColumns = withSortableHeaders(columns);
+
   return (
     <div className="audit-log">
       {recordFilter && (
@@ -691,7 +701,7 @@ const AuditLogTable = ({
       {!loading && !error && (
         <>
           <div className="audit-log__table-scroll">
-            <DataTable isSortable data={displayRows} columns={columns} itemCount={count}>
+            <DataTable isSortable data={displayRows} columns={sortableColumns} itemCount={count}>
               <DataTable.Table />
               <DataTable.EmptyTable content="No activity recorded yet." />
             </DataTable>

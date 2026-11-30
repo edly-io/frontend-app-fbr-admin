@@ -3,12 +3,13 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import {
-  Alert, Badge, DataTable, Icon, IconButton, OverlayTrigger, Pagination, Tooltip,
+  Alert, Badge, DataTable, Icon, IconButton, Pagination, Tooltip,
 } from '@openedx/paragon';
 import {
   Download, ExpandLess, ExpandMore, Visibility,
 } from '@openedx/paragon/icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
+import { DismissibleOverlay, withSortableHeaders } from '@edly-io/frontend-component-fbr';
 import PeopleSheet from './PeopleSheet';
 import ProgramOverviewPanel from './ProgramOverviewPanel';
 import TraineeProgressSheet from './TraineeProgressSheet';
@@ -39,8 +40,8 @@ DateCell.propTypes = { value: PropTypes.string };
 
 DateCell.defaultProps = { value: '' };
 
-// A program description can run to several paragraphs, so the cell shows a
-// single truncated line and puts the full text in a Paragon Tooltip. The
+// A program description can run to several paragraphs, so the cell shows two
+// lines and puts the full text in a Paragon Tooltip and in the expanded row. The
 // trigger fires on `hover` *and* `focus` and is tabbable, so keyboard-only
 // users reach the full description exactly like mouse users do.
 const DescriptionCell = ({ value, row }) => {
@@ -57,7 +58,7 @@ const DescriptionCell = ({ value, row }) => {
   }
 
   return (
-    <OverlayTrigger
+    <DismissibleOverlay
       trigger={['hover', 'focus']}
       placement="top"
       overlay={(
@@ -78,7 +79,7 @@ const DescriptionCell = ({ value, row }) => {
       >
         {description}
       </span>
-    </OverlayTrigger>
+    </DismissibleOverlay>
   );
 };
 
@@ -270,6 +271,7 @@ const ReportDataTable = ({
   const renderRowSubComponent = useCallback(({ row }) => (
     <ProgramOverviewPanel
       programKey={row.original.programKey}
+      description={row.original.description}
       onViewTrainee={(trainee) => openTraineeSheet(trainee, row.original.program, row.original.programKey)}
     />
   ), [openTraineeSheet]);
@@ -302,6 +304,8 @@ const ReportDataTable = ({
     ? (sheetPeopleData?.[sheetConfig.groupKey] || [])
     : [];
 
+  const sortableColumns = useMemo(() => withSortableHeaders(columns), [columns]);
+
   return (
     <div className="report-data-table">
       {exportError && <Alert variant="danger" className="mb-3">{exportError}</Alert>}
@@ -312,7 +316,7 @@ const ReportDataTable = ({
         renderRowSubComponent={renderRowSubComponent}
         isLoading={isLoading}
         data={rows}
-        columns={columns}
+        columns={sortableColumns}
       >
         <DataTable.Table />
         <DataTable.EmptyTable content={intl.formatMessage(messages.emptyState)} />

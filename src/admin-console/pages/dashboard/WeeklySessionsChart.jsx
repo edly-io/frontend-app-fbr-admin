@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import PropTypes from 'prop-types';
-import { OverlayTrigger, Tooltip } from '@openedx/paragon';
+import { Tooltip } from '@openedx/paragon';
+import { DismissibleOverlay } from '@edly-io/frontend-component-fbr';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { formatDate } from '../../utils/date';
 import messages from './messages';
@@ -50,7 +51,7 @@ const WeeklySessionsChart = ({ weeks, label }) => {
         const modifier = index === currentWeekIndex ? ' dashboard-weekly-chart__week--current' : '';
 
         return (
-          <OverlayTrigger
+          <DismissibleOverlay
             key={week.weekStart || index}
             placement="top"
             overlay={(
@@ -75,7 +76,7 @@ const WeeklySessionsChart = ({ weeks, label }) => {
                 {Math.round(week.hours)}
               </span>
             </button>
-          </OverlayTrigger>
+          </DismissibleOverlay>
         );
       })}
     </div>

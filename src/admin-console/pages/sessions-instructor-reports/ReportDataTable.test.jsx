@@ -19,6 +19,7 @@ jest.mock('./data/api');
 jest.mock(
   '@edly-io/frontend-component-fbr',
   () => /* eslint-disable react/prop-types */ ({
+    ...jest.requireActual('@edly-io/frontend-component-fbr'),
     UserIdentity: function MockUserIdentity({ name }) { return <span>{name}</span>; },
   }),
 );

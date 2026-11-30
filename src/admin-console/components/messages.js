@@ -1,6 +1,21 @@
 import { defineMessages } from '@edx/frontend-platform/i18n';
 
 const messages = defineMessages({
+  viewUserProfileTabsLabel: {
+    id: 'fbrAdmin.viewUserModal.profileTabs',
+    defaultMessage: 'Profile',
+    description: 'Accessible name of the group of profile buttons in the View User dialog.',
+  },
+  requiredFieldsNote: {
+    id: 'fbrAdmin.userModal.requiredFieldsNote',
+    defaultMessage: 'Fields marked with * are required.',
+    description: 'Note at the top of the Add User / Approve Sign-in form explaining the required-field marker.',
+  },
+  requiredFieldsSr: {
+    id: 'fbrAdmin.userModal.requiredSr',
+    defaultMessage: 'required',
+    description: 'Screen reader text after a required choice group label.',
+  },
   // ─── Add User / Assign Role modal ─────────────────────────────────────────
   addUserEyebrowCreate: {
     id: 'fbrAdmin.addUserModal.eyebrow.create',

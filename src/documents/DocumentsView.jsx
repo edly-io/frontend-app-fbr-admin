@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
-  ActionRow, Button, DataTable, Form, Icon, IconButton, ModalDialog, OverlayTrigger,
-  Pagination, Tooltip,
+  ActionRow, Button, DataTable, Form, Icon, IconButton, ModalDialog, Pagination, Tooltip,
 } from '@openedx/paragon';
 import {
   Delete, Edit as EditIcon, Link as LinkIcon, Lock, LockOpen, Visibility,
@@ -13,7 +12,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import { UserIdentity } from '@edly-io/frontend-component-fbr';
+import { DismissibleOverlay, UserIdentity } from '@edly-io/frontend-component-fbr';
 import { formatDate } from '../admin-console/utils/date';
 import {
   listDocuments, deleteDocument, listDocumentTypes, updateDocument,
@@ -148,7 +147,7 @@ const ActionsCell = ({ row, column }) => {
   } = column.actions;
   return (
     <div className="docs-action-group d-flex align-items-center">
-      <OverlayTrigger placement="top" overlay={<Tooltip id={`preview-${doc.id}`}>Preview</Tooltip>}>
+      <DismissibleOverlay placement="top" overlay={<Tooltip id={`preview-${doc.id}`}>Preview</Tooltip>}>
         <IconButton
           src={Visibility}
           iconAs={Icon}
@@ -156,8 +155,8 @@ const ActionsCell = ({ row, column }) => {
           alt={`Preview ${doc.title}`}
           onClick={() => onPreview(doc)}
         />
-      </OverlayTrigger>
-      <OverlayTrigger placement="top" overlay={<Tooltip id={`copy-${doc.id}`}>Copy link</Tooltip>}>
+      </DismissibleOverlay>
+      <DismissibleOverlay placement="top" overlay={<Tooltip id={`copy-${doc.id}`}>Copy link</Tooltip>}>
         <IconButton
           src={LinkIcon}
           iconAs={Icon}
@@ -165,8 +164,8 @@ const ActionsCell = ({ row, column }) => {
           alt={`Copy shareable link for ${doc.title}`}
           onClick={() => onCopyLink(doc)}
         />
-      </OverlayTrigger>
-      <OverlayTrigger
+      </DismissibleOverlay>
+      <DismissibleOverlay
         placement="top"
         overlay={(
           <Tooltip id={`vis-${doc.id}`}>
@@ -184,8 +183,8 @@ const ActionsCell = ({ row, column }) => {
           alt={`${doc.is_public ? 'Set to private' : 'Set to public'}: ${doc.title}`}
           onClick={() => onToggleVisibility(doc)}
         />
-      </OverlayTrigger>
-      <OverlayTrigger placement="top" overlay={<Tooltip id={`edit-${doc.id}`}>Edit</Tooltip>}>
+      </DismissibleOverlay>
+      <DismissibleOverlay placement="top" overlay={<Tooltip id={`edit-${doc.id}`}>Edit</Tooltip>}>
         <IconButton
           src={EditIcon}
           iconAs={Icon}
@@ -193,8 +192,8 @@ const ActionsCell = ({ row, column }) => {
           alt={`Edit ${doc.title}`}
           onClick={() => onEdit(doc)}
         />
-      </OverlayTrigger>
-      <OverlayTrigger placement="top" overlay={<Tooltip id={`delete-${doc.id}`}>Delete</Tooltip>}>
+      </DismissibleOverlay>
+      <DismissibleOverlay placement="top" overlay={<Tooltip id={`delete-${doc.id}`}>Delete</Tooltip>}>
         <IconButton
           src={Delete}
           iconAs={Icon}
@@ -203,7 +202,7 @@ const ActionsCell = ({ row, column }) => {
           alt={`Delete ${doc.title}`}
           onClick={() => onDelete(doc)}
         />
-      </OverlayTrigger>
+      </DismissibleOverlay>
     </div>
   );
 };

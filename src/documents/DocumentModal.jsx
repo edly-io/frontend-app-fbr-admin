@@ -122,13 +122,19 @@ const DocumentModal = ({ document, onClose, onSaved }) => {
               <div
                 className={`doc-upload-zone${isDragOver ? ' doc-upload-zone--over' : ''}${file ? ' doc-upload-zone--filled' : ''}`}
                 onClick={() => fileInputRef.current?.click()}
-                onKeyDown={(e) => e.key === 'Enter' && fileInputRef.current?.click()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
+                }}
                 onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
                 onDragLeave={() => setIsDragOver(false)}
                 onDrop={handleDrop}
                 role="button"
                 tabIndex={0}
-                aria-label="Upload file"
+                aria-label={file ? `Upload file: ${file.name} selected` : 'Upload file'}
+                aria-describedby="doc-upload-hint"
               >
                 {file ? (
                   <div className="doc-upload-preview">
@@ -152,7 +158,7 @@ const DocumentModal = ({ document, onClose, onSaved }) => {
                     <p className="doc-upload-label">
                       <strong>Click to upload</strong> or drag and drop
                     </p>
-                    <p className="doc-upload-hint">
+                    <p id="doc-upload-hint" className="doc-upload-hint">
                       Images, PDF, Word, Excel, PowerPoint, TXT, CSV, RTF, ZIP
                     </p>
                   </div>
@@ -167,6 +173,8 @@ const DocumentModal = ({ document, onClose, onSaved }) => {
               />
             </div>
           )}
+
+          <p className="small text-muted mb-3">Fields marked with * are required.</p>
 
           {/* ── Title ── */}
           <div className="doc-modal-section">
@@ -222,7 +230,8 @@ const DocumentModal = ({ document, onClose, onSaved }) => {
                 type="button"
                 role="switch"
                 aria-checked={isPublic}
-                aria-label={isPublic ? 'Set to private' : 'Set to public'}
+                aria-label="Public"
+                aria-describedby="doc-visibility-hint"
                 className={`doc-visibility-switch${isPublic ? ' doc-visibility-switch--on' : ''}`}
                 onClick={() => setIsPublic((v) => !v)}
               >
@@ -230,7 +239,7 @@ const DocumentModal = ({ document, onClose, onSaved }) => {
               </button>
               <span className={`doc-visibility-label${isPublic ? ' doc-visibility-label--active' : ''}`}>Public</span>
             </div>
-            <p className="doc-visibility-hint">
+            <p id="doc-visibility-hint" className="doc-visibility-hint">
               {isPublic
                 ? 'Anyone with the link can view this document without logging in.'
                 : 'Only FBR users (admins, instructors, trainees) can view this document after logging in.'}

@@ -274,11 +274,14 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
       <ModalDialog.Body>
         {error && <Alert variant="danger" className="mb-3">{error}</Alert>}
 
+        <p className="small text-muted mb-3">Fields marked with * are required.</p>
+
         {/* Subject */}
         <div className="ann-field">
-          <label htmlFor="ann-subject" className="ann-label">Subject *</label>
+          <label htmlFor="ann-subject" className="ann-label">Subject<span aria-hidden="true"> *</span></label>
           <Form.Control
             id="ann-subject"
+            aria-required="true"
             type="text"
             value={subject}
             onChange={e => setSubject(e.target.value)}
@@ -288,7 +291,7 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
 
         {/* Body */}
         <div className="ann-field">
-          <span className="ann-label">Body *</span>
+          <span className="ann-label">Body<span aria-hidden="true"> *</span></span>
           <Editor
             init={editorInit}
             value={bodyHtml}
@@ -329,6 +332,7 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
                   type="button"
                   onClick={() => removeFile(index)}
                   className="ann-file-remove"
+                  aria-label={`Remove ${file.name}`}
                 >
                   ×
                 </button>
@@ -340,13 +344,13 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
 
         {/* Channels */}
         <div className="ann-field">
-          <span className="ann-label">Delivery Channels</span>
+          <span id="ann-channels-label" className="ann-label">Delivery Channels</span>
           {bannerAtLimit && (
           <Alert variant="warning" className="mb-2">
             {intl.formatMessage(messages.bannerLimitReached)}
           </Alert>
           )}
-          <div className="ann-channels-grid">
+          <div className="ann-channels-grid" role="group" aria-labelledby="ann-channels-label">
             {CHANNEL_OPTIONS.map(ch => {
               const isBannerDisabled = ch.id === 'banner' && bannerAtLimit;
               return (
@@ -360,6 +364,7 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
                   ].filter(Boolean).join(' ')}
                   onClick={ch.id === 'banner' ? handleBannerToggle : () => channelSetter[ch.id](v => !v)}
                   disabled={isBannerDisabled}
+                  aria-pressed={Boolean(channelState[ch.id])}
                 >
                   <div className="ann-tile-title">{ch.label}</div>
                   <div className="ann-tile-desc">{ch.desc}</div>
@@ -373,7 +378,7 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
         {sendBanner && (
         <div className="ann-field">
           <label htmlFor="ann-banner-expires" className="ann-label">
-            Banner Expiry Date *
+            Banner Expiry Date<span aria-hidden="true"> *</span>
             {' '}
             <span className="ann-label-note">(banner stops showing after this date)</span>
           </label>
@@ -394,33 +399,36 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
         {needsSummary && (
         <div className="ann-field">
           <label htmlFor="ann-summary" className="ann-label">
-            Summary *
+            Summary<span aria-hidden="true"> *</span>
             {' '}
             <span className="ann-label-note">(shown in banner / notification; max 280 chars)</span>
           </label>
           <Form.Control
             id="ann-summary"
+            aria-required="true"
+            aria-describedby="ann-summary-count"
             as="textarea"
             rows={2}
             value={summary}
             onChange={e => setSummary(e.target.value.slice(0, 280))}
             placeholder="Short summary visible in the banner and notification..."
           />
-          <small className="ann-summary-count">{summary.length}/280</small>
+          <small id="ann-summary-count" className="ann-summary-count">{summary.length}/280</small>
         </div>
         )}
 
         {/* Audience */}
         <div className="ann-field">
-          <span className="ann-label">Audience</span>
+          <span id="ann-audience-label" className="ann-label">Audience</span>
           <div className="ann-audience-card">
-            <div className="ann-scope-tiles">
+            <div className="ann-scope-tiles" role="group" aria-labelledby="ann-audience-label">
               {SCOPE_OPTIONS.map(opt => (
                 <button
                   key={opt.value}
                   type="button"
                   className={`ann-tile${scope === opt.value ? ' ann-tile--selected' : ''}`}
                   onClick={() => setScope(opt.value)}
+                  aria-pressed={scope === opt.value}
                 >
                   <div className="ann-tile-title">{opt.title}</div>
                   <div className="ann-tile-desc">{opt.desc}</div>
@@ -458,13 +466,14 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
             )}
 
             <div className="ann-send-to-row">
-              <span className="ann-send-to-label">Send to</span>
-              <div className="ann-pills">
+              <span id="ann-send-to-label" className="ann-send-to-label">Send to</span>
+              <div className="ann-pills" role="group" aria-labelledby="ann-send-to-label">
                 {(RECIPIENT_TYPE_OPTIONS[scope] || []).map(opt => (
                   <button
                     key={opt.value}
                     type="button"
                     className={`ann-pill${recipientTypes.includes(opt.value) ? ' ann-pill--active' : ''}`}
+                    aria-pressed={recipientTypes.includes(opt.value)}
                     onClick={() => setRecipientTypes(
                       prev => (prev.includes(opt.value)
                         ? prev.filter(t => t !== opt.value)
@@ -481,7 +490,7 @@ const CreateAnnouncementModal = ({ onClose, onCreated }) => {
       </ModalDialog.Body>
 
       <ModalDialog.Footer className={isMobile ? 'ann-footer ann-footer--stacked' : 'ann-footer'}>
-        <span className="ann-recipient-bar">
+        <span className="ann-recipient-bar" role="status">
           {recipientCountLoading && 'Calculating recipients...'}
           {!recipientCountLoading && recipientCount !== null && (
             <span>
