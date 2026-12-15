@@ -181,6 +181,11 @@ const messages = defineMessages({
     defaultMessage: 'More actions',
     description: 'Accessible label for the row three-dot action menu toggle button.',
   },
+  actionMenuViewTrainings: {
+    id: 'fbrAdmin.users.actionMenu.viewTrainings',
+    defaultMessage: 'View Trainings',
+    description: 'Action menu item to view the PayPeople training records of a user.',
+  },
   actionMenuViewProfile: {
     id: 'fbrAdmin.users.actionMenu.viewProfile',
     defaultMessage: 'View Profile',

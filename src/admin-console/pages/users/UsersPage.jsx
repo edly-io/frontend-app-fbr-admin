@@ -17,6 +17,7 @@ import AddUserModal from '../../components/user-modals/AddUserModal';
 import BulkImportUsersModal from '../../components/user-modals/BulkImportUsersModal';
 import RecentImportsModal from '../../components/user-modals/RecentImportsModal';
 import ViewUserModal from '../../components/user-modals/ViewUserModal';
+import UserTrainingsModal from '../../components/user-modals/UserTrainingsModal';
 import AuditLogTable from '../../../shared/AuditLogTable';
 import messages from './messages';
 import shellMessages from '../../messages';
@@ -58,6 +59,7 @@ const UsersPage = () => {
   const [showRecentImportsModal, setShowRecentImportsModal] = useState(false);
   const [assignmentUser, setAssignmentUser] = useState(null);
   const [viewingUser, setViewingUser] = useState(null);
+  const [trainingsUser, setTrainingsUser] = useState(null);
   const [viewSourceTab, setViewSourceTab] = useState('all');
 
   const activeView = searchParams.get('view') || 'list';
@@ -246,6 +248,7 @@ const UsersPage = () => {
             setOpenMenuId={setOpenMenuId}
             onView={handleView}
             onEdit={handleEdit}
+            onViewTrainings={setTrainingsUser}
             onDeactivate={handleDeactivate}
             page={page}
             totalPages={totalPages}
@@ -283,6 +286,10 @@ const UsersPage = () => {
             setViewingUser(current => mapProfileToUserDetail(current, profile));
           }}
         />
+      )}
+
+      {trainingsUser && (
+        <UserTrainingsModal user={trainingsUser} onClose={() => setTrainingsUser(null)} />
       )}
 
       <Toast show={Boolean(statusError)} onClose={() => setStatusError('')}>

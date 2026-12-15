@@ -83,6 +83,16 @@ export const updateUserStatus = async (profileId, newStatus) => {
   return data;
 };
 
+const getUserTrainingsUrl = profileId => (
+  `${getConfig().LMS_BASE_URL}/fbr/api/integrations/v1/users/${profileId}/trainings/`
+);
+
+/** One user's PayPeople training records: a plain list, not paginated. */
+export const getUserTrainings = async (profileId) => {
+  const { data } = await getAuthenticatedHttpClient().get(getUserTrainingsUrl(profileId));
+  return data;
+};
+
 export const mapProfileToUserDetail = (user, data) => ({
   ...user,
   ...data,

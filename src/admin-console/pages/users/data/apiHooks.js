@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
-  getUserDetail, getUsers, probeSuperAdminAccess, updateUserStatus,
+  getUserDetail, getUsers, getUserTrainings, probeSuperAdminAccess, updateUserStatus,
 } from './api';
 
 export const usersQueryKeys = {
   all: ['users'],
   list: params => ['users', 'list', params],
   detail: profileId => ['users', 'detail', profileId],
+  trainings: profileId => ['users', 'trainings', profileId],
   superAdminProbe: ['users', 'super-admin-probe'],
 };
 
@@ -63,3 +64,9 @@ export const useUpdateUserStatus = () => {
     },
   });
 };
+
+export const useUserTrainings = profileId => useQuery({
+  queryKey: usersQueryKeys.trainings(profileId),
+  queryFn: () => getUserTrainings(profileId),
+  retry: retryExceptClientErrors,
+});

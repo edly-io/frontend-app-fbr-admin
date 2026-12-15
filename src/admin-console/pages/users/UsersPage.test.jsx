@@ -73,6 +73,11 @@ jest.mock('../../components/user-modals/ViewUserModal', () => function MockViewU
   return <div data-testid="view-user-modal" />;
 });
 
+jest.mock('../../components/user-modals/UserTrainingsModal', () => /* eslint-disable react/prop-types */ function MockUserTrainingsModal(props) {
+  const { user } = props;
+  return <div data-testid="user-trainings-modal">{user.name}</div>;
+});
+
 // Mock AuditLogTable to keep it simple (tested separately)
 jest.mock('../../../shared/AuditLogTable', () => function MockAuditLogTable() {
   return <div data-testid="audit-log-table">Audit Log Content</div>;
@@ -208,6 +213,15 @@ describe('UsersPage', () => {
     act(() => lastTableProps().onDeactivate({ id: 7, statusValue: 'active' }));
 
     expect(await screen.findByText('You do not have permission to view or edit this profile.')).toBeInTheDocument();
+  });
+
+  it('opens the trainings dialog for the row the admin picked', async () => {
+    renderPage(['/']);
+    await waitFor(() => expect(screen.getByTestId('users-table')).toBeInTheDocument());
+
+    act(() => lastTableProps().onViewTrainings({ id: 7, name: 'Ayesha Khan' }));
+
+    expect(screen.getByTestId('user-trainings-modal')).toHaveTextContent('Ayesha Khan');
   });
 
   it('shows audit log view when ?view=audit-log is in URL', async () => {
