@@ -151,6 +151,7 @@ const ActionsCell = ({ row, column }) => {
         onView={() => column.onView(user)}
         onEdit={() => column.onEdit(user)}
         editHref={editUrl}
+        onViewTrainings={() => column.onViewTrainings(user)}
         onDeactivate={() => column.onDeactivate(user)}
       />
     </div>
@@ -171,6 +172,7 @@ ActionsCell.propTypes = {
     setOpenMenuId: PropTypes.func.isRequired,
     onView: PropTypes.func.isRequired,
     onEdit: PropTypes.func.isRequired,
+    onViewTrainings: PropTypes.func.isRequired,
     onDeactivate: PropTypes.func.isRequired,
   }).isRequired,
 };
@@ -183,6 +185,7 @@ const UsersTable = ({
   setOpenMenuId,
   onView,
   onEdit,
+  onViewTrainings,
   onDeactivate,
   page,
   totalPages,
@@ -237,10 +240,11 @@ const UsersTable = ({
       setOpenMenuId,
       onView,
       onEdit,
+      onViewTrainings,
       onDeactivate,
       Cell: ActionsCell,
     },
-  ], [intl, rowNumberOffset, openMenuId, setOpenMenuId, onView, onEdit, onDeactivate]);
+  ], [intl, rowNumberOffset, openMenuId, setOpenMenuId, onView, onEdit, onViewTrainings, onDeactivate]);
 
   return (
     <div className="users-table">
@@ -296,6 +300,7 @@ UsersTable.propTypes = {
   setOpenMenuId: PropTypes.func.isRequired,
   onView: PropTypes.func.isRequired,
   onEdit: PropTypes.func.isRequired,
+  onViewTrainings: PropTypes.func.isRequired,
   onDeactivate: PropTypes.func.isRequired,
   page: PropTypes.number.isRequired,
   totalPages: PropTypes.number.isRequired,

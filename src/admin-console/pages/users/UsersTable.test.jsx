@@ -29,6 +29,7 @@ const renderTable = (props = {}) => render(
       setOpenMenuId={jest.fn()}
       onView={jest.fn()}
       onEdit={jest.fn()}
+      onViewTrainings={jest.fn()}
       onDeactivate={jest.fn()}
       page={1}
       totalPages={1}

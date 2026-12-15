@@ -539,6 +539,81 @@ const messages = defineMessages({
     defaultMessage: 'No file chosen',
     description: 'Shown next to the Choose CSV file button before a file is picked.',
   },
+  userTrainingsTitle: {
+    id: 'fbrAdmin.userTrainings.title',
+    defaultMessage: 'Trainings: {name}',
+    description: 'Title of the dialog listing one user\'s PayPeople training records.',
+  },
+  userTrainingsLoading: {
+    id: 'fbrAdmin.userTrainings.loading',
+    defaultMessage: 'Loading trainings',
+    description: 'Screen-reader text while a user\'s training records load.',
+  },
+  userTrainingsLoadError: {
+    id: 'fbrAdmin.userTrainings.loadError',
+    defaultMessage: 'Unable to load trainings. Please try again later.',
+    description: 'Shown when a user\'s training records could not be loaded.',
+  },
+  userTrainingsEmpty: {
+    id: 'fbrAdmin.userTrainings.empty',
+    defaultMessage: 'No trainings on record.',
+    description: 'Shown when the user has no PayPeople training records.',
+  },
+  userTrainingsClose: {
+    id: 'fbrAdmin.userTrainings.close',
+    defaultMessage: 'Close',
+    description: 'Button label to close the dialog listing a user\'s training records.',
+  },
+  userTrainingsColumnTraining: {
+    id: 'fbrAdmin.userTrainings.column.training',
+    defaultMessage: 'Training',
+    description: 'Column header: training name.',
+  },
+  userTrainingsColumnProgramType: {
+    id: 'fbrAdmin.userTrainings.column.programType',
+    defaultMessage: 'Program type',
+    description: 'Column header: training program type.',
+  },
+  userTrainingsColumnInstitute: {
+    id: 'fbrAdmin.userTrainings.column.institute',
+    defaultMessage: 'Institute',
+    description: 'Column header: institute that ran the training.',
+  },
+  userTrainingsColumnCity: {
+    id: 'fbrAdmin.userTrainings.column.city',
+    defaultMessage: 'City',
+    description: 'Column header: city where the training took place.',
+  },
+  userTrainingsColumnCountry: {
+    id: 'fbrAdmin.userTrainings.column.country',
+    defaultMessage: 'Country',
+    description: 'Column header: country where the training took place.',
+  },
+  userTrainingsColumnFrom: {
+    id: 'fbrAdmin.userTrainings.column.from',
+    defaultMessage: 'From',
+    description: 'Column header: training start date.',
+  },
+  userTrainingsColumnTo: {
+    id: 'fbrAdmin.userTrainings.column.to',
+    defaultMessage: 'To',
+    description: 'Column header: training end date.',
+  },
+  userTrainingsColumnBatch: {
+    id: 'fbrAdmin.userTrainings.column.batch',
+    defaultMessage: 'Batch',
+    description: 'Column header: training batch.',
+  },
+  userTrainingsColumnStatus: {
+    id: 'fbrAdmin.userTrainings.column.status',
+    defaultMessage: 'Status',
+    description: 'Column header: training status.',
+  },
+  userTrainingsColumnMarks: {
+    id: 'fbrAdmin.userTrainings.column.marks',
+    defaultMessage: 'Marks',
+    description: 'Column header: marks obtained in the training.',
+  },
   closeButton: {
     id: 'fbrAdmin.bulkImportModal.button.close',
     defaultMessage: 'Close',

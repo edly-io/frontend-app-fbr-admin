@@ -1,5 +1,5 @@
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
-import { getUsers } from './api';
+import { getUserTrainings, getUsers } from './api';
 
 // ── Mocks ────────────────────────────────────────────────────────────────────
 
@@ -74,5 +74,15 @@ describe('getUsers status filter', () => {
 
     expect(total).toBe(1);
     expect(users[0]).toMatchObject({ status: 'Active', statusValue: 'active', canChangeStatus: true });
+  });
+});
+
+describe('getUserTrainings', () => {
+  it('reads one user\'s PayPeople trainings and returns the records', async () => {
+    const records = [{ paypeople_id: 17, training_name: 'Quasi Judicial Function' }];
+    mockGet.mockResolvedValue({ data: records });
+
+    await expect(getUserTrainings(42)).resolves.toEqual(records);
+    expect(mockGet).toHaveBeenCalledWith('http://lms.test/fbr/api/integrations/v1/users/42/trainings/');
   });
 });

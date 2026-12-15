@@ -7,7 +7,8 @@ import messages from '../../pages/users/messages';
 import './action-menu-styles.scss';
 
 const ActionMenu = ({
-  userId, userName, userStatus, canChangeStatus, onView, onEdit, editHref, onDeactivate, openId, setOpenId,
+  userId, userName, userStatus, canChangeStatus, onView, onEdit, editHref, onViewTrainings, onDeactivate, openId,
+  setOpenId,
 }) => {
   const intl = useIntl();
   const isOpen = openId === userId;
@@ -53,6 +54,7 @@ const ActionMenu = ({
             : { onClick: onEdit })}
           {...withName(messages.actionMenuEditUser)}
         />
+        <Dropdown.Item onClick={onViewTrainings} {...withName(messages.actionMenuViewTrainings)} />
         {canToggleStatus && (
           <>
             <Dropdown.Divider />
@@ -79,6 +81,7 @@ ActionMenu.propTypes = {
   onEdit: PropTypes.func.isRequired,
   // When set, Edit renders as a link to the profile MFE instead of a button.
   editHref: PropTypes.string,
+  onViewTrainings: PropTypes.func.isRequired,
   onDeactivate: PropTypes.func.isRequired,
   openId: PropTypes.number,
   setOpenId: PropTypes.func.isRequired,

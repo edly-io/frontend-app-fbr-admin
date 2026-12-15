@@ -5,6 +5,7 @@ import { IntlProvider } from 'react-intl';
 import ActionMenu from './ActionMenu';
 
 const onEdit = jest.fn();
+const onViewTrainings = jest.fn();
 
 const renderMenu = (props = {}) => render(
   <IntlProvider locale="en">
@@ -14,6 +15,7 @@ const renderMenu = (props = {}) => render(
       canChangeStatus
       onView={jest.fn()}
       onEdit={onEdit}
+      onViewTrainings={onViewTrainings}
       onDeactivate={jest.fn()}
       openId={42}
       setOpenId={jest.fn()}
@@ -56,5 +58,15 @@ describe('ActionMenu status item', () => {
     renderMenu({ canChangeStatus: false });
 
     expect(screen.queryByText('Deactivate')).toBeNull();
+  });
+});
+
+describe('ActionMenu trainings item', () => {
+  it('opens the user\'s trainings', () => {
+    renderMenu({ userName: 'Ayesha Khan' });
+
+    fireEvent.click(screen.getByRole('button', { name: /view trainings.*ayesha khan/i }));
+
+    expect(onViewTrainings).toHaveBeenCalled();
   });
 });
