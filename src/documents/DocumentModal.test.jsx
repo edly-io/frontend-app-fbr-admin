@@ -119,6 +119,13 @@ describe('DocumentModal — create mode', () => {
     expect(await screen.findByText(/not supported/)).toBeInTheDocument();
   });
 
+  it('rejects SVG files, which can carry scripts', async () => {
+    renderModal();
+    expect(getFileInput().getAttribute('accept')).not.toContain('.svg');
+    fireEvent.change(getFileInput(), { target: { files: [makeFile('logo.svg', 'image/svg+xml')] } });
+    expect(await screen.findByText(/not supported/)).toBeInTheDocument();
+  });
+
   it('auto-fills title from filename when title is empty', async () => {
     renderModal();
     fireEvent.change(getFileInput(), { target: { files: [makeFile('annual-report.pdf')] } });

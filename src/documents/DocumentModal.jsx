@@ -10,7 +10,7 @@ import DocumentTypeSelect from './DocumentTypeSelect';
 import './DocumentModal.css';
 
 const ALLOWED_EXTENSIONS = [
-  'jpg', 'jpeg', 'png', 'gif', 'webp', 'svg',
+  'jpg', 'jpeg', 'png', 'gif', 'webp',
   'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx',
   'txt', 'csv', 'rtf', 'zip',
 ];
